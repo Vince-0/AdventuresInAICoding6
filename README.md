@@ -3,11 +3,10 @@
 
 This lab asks: can the new **open Qwen4 MoE** fit a single **RTX 4090 (24 GB)** under WSL2, and which packaging is worth leaving on for day-to-day invent-code vs sticky-quote jobs?
 
-Same two jobs as [#5](../AdventuresInAICoding5/README.md): **write new code**, and **quote a line buried in a long paste**. Numbers labeled `ran_here` were measured on this box.
+Same two jobs as [#5](https://github.com/Vince-0/AdventuresInAICoding5): **write new code**, and **quote a line buried in a long paste**. Numbers labeled `ran_here` were measured on this box.
 
 **Hardware:** WSL2 Ubuntu · RTX 4090 **24 GB** (~23 GB usable after Windows/WSLg) · ~**27 GiB** system RAM  
-**Engine:** [llama.cpp](https://github.com/ggml-org/llama.cpp) · bind `127.0.0.1:18090`  
-**Plan / benches:** [`07_IMPLEMENTATION.md`](../07_IMPLEMENTATION.md) · `~/LLM/qwen4-lab/`
+**Engine:** [llama.cpp](https://github.com/ggml-org/llama.cpp) · bind `127.0.0.1:18090`
 
 ---
 
@@ -52,7 +51,7 @@ Dense Qwen4-27B is **not** public yet. This adventure is the MoE packaging quest
 
 ## Why
 
-In [#5](../AdventuresInAICoding5/README.md) I asked what a **dense** Qwen3.8-27B looks like on 24 GB (HyperQwen + DFlash2 @ ~96k, plus a llama.cpp MTP daily at ~180k).
+In [#5](https://github.com/Vince-0/AdventuresInAICoding5) I asked what a **dense** Qwen3.8-27B looks like on 24 GB (HyperQwen + DFlash2 @ ~96k, plus a llama.cpp MTP daily at ~180k).
 
 This round asks the next packaging question: now that **Qwen4 MoE** is public, what **quant × speculative decode × where experts live** tradeoffs buy **≥96k** context — and how far past #5’s window — **without** making “stream experts from the SSD all day” the habit.
 
@@ -310,7 +309,7 @@ On this exact WSL + 4090 + 27 GiB box:
 > **Agent harness daily:** llama.cpp + **Qwen3.8-27B UD-Q4_K_M** + MTP @ **~180k** (`:18080`) — best IFBench / code-follow feel.  
 > **Long-ctx / fast invent lane:** llama.cpp + **Qwen4 GSQ-RCO IQ3_XXS** + BF16 `--ple` + MTP @ **262k** (`:18090`) — biggest practical window and ~224 tok/s invent.  
 > **Ceiling demo:** A4 stretch 1M with CPU MoE + moe-cache — label stretch; don’t leave it running.  
-> **Dense continuity:** keep HyperQwen from [#5](../AdventuresInAICoding5/README.md) when you want that stack’s invent peak.
+> **Dense continuity:** keep HyperQwen from [#5](https://github.com/Vince-0/AdventuresInAICoding5) when you want that stack’s invent peak.
 
 Still optional / parked: HyperQwen `qwen4/` engine column, FreeToken NVFP4, full Hermes/OpenCode packs, TB2.1 `local-10`.
 
@@ -320,10 +319,9 @@ Still optional / parked: HyperQwen `qwen4/` engine column, FreeToken NVFP4, full
 
 | Resource | URL |
 |----------|-----|
-| Implementation plan | [`07_IMPLEMENTATION.md`](../07_IMPLEMENTATION.md) |
-| Investigation brief | [`IDEAS/INVESTIGATION_Qwen4_24GB.md`](../IDEAS/INVESTIGATION_Qwen4_24GB.md) |
 | GSQ-RCO GGUF | https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF |
 | Unsloth GGUF | https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF |
 | DFlash2 GGUF | https://huggingface.co/foobarbif/Qwen4-35B-A3B-DFlash2-GGUF |
 | Unsloth Qwen4 docs | https://unsloth.ai/docs/models/qwen4 |
-| #5 HyperQwen | [`AdventuresInAICoding5/README.md`](../AdventuresInAICoding5/README.md) |
+| #5 HyperQwen | https://github.com/Vince-0/AdventuresInAICoding5 |
+| Series primer | https://github.com/Vince-0/AI_Theory |
